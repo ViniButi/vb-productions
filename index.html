@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VB Productions — Jogos e aplicativos</title>
+<meta name="description" content="VB Productions é um estúdio independente de Leme-SP que cria jogos e aplicativos. Conheça o Update Hero e o app Produção.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f1e'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='900' fill='%23f5c542' text-anchor='middle'%3EVB%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#070a16; --bg2:#0b0f1e; --panel:#111830; --panel2:#151e3d;
+    --line:rgba(255,255,255,.09); --text:#eef1ff; --muted:#a7b0d4;
+    --gold:#f5c542; --gold2:#ffb52e; --green:#3ddc5a; --red:#e63946; --blue:#4d7cff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1100px,92%);margin:0 auto}
+
+  /* ---------- topo ---------- */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    background:rgba(7,10,22,.82);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.06em}
+  .brand .mark{
+    width:40px;height:40px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(145deg,#1a2450,#0b0f1e);
+    border:1px solid rgba(245,197,66,.55);
+    display:grid;place-items:center;color:var(--gold);font-size:17px;font-weight:900;
+  }
+  .brand small{display:block;font-size:10px;letter-spacing:.42em;color:var(--muted);font-weight:700}
+  .brand .name{font-size:17px;line-height:1.1}
+  nav.links{display:flex;gap:26px;font-size:15px;color:var(--muted);font-weight:600}
+  nav.links a:hover{color:var(--gold)}
+
+  /* ---------- capa: a marca manda ---------- */
+  .hero{
+    position:relative;text-align:center;
+    padding:170px 0 110px;
+    background:
+      radial-gradient(900px 480px at 50% -10%, rgba(77,124,255,.28), transparent 65%),
+      radial-gradient(700px 420px at 85% 30%, rgba(245,197,66,.10), transparent 60%),
+      radial-gradient(700px 420px at 12% 40%, rgba(230,57,70,.08), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg));
+    overflow:hidden;
+  }
+  .hero::after{ /* fio dourado da identidade */
+    content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg,transparent,var(--green),var(--gold),var(--red),transparent);
+    opacity:.85;
+  }
+  .hero .kicker{
+    font-size:13px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);
+    font-weight:800;margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(64px,14vw,150px);line-height:.95;font-weight:900;letter-spacing:.01em;
+  }
+  .hero h1 .vb{
+    background:linear-gradient(180deg,#ffe9a8,var(--gold) 55%,var(--gold2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero h1 .prod{
+    display:block;font-size:clamp(26px,6vw,58px);letter-spacing:.34em;margin-top:10px;
+    color:var(--text);font-weight:800;text-indent:.34em;
+  }
+  .hero p.tag{
+    margin:30px auto 0;max-width:560px;font-size:clamp(17px,2.6vw,21px);color:var(--muted);
+  }
+  .hero .cta{margin-top:40px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:14px 30px;border-radius:999px;font-weight:800;font-size:16px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn.gold{background:linear-gradient(180deg,#ffd968,var(--gold2));color:#231a00;
+    box-shadow:0 10px 30px rgba(245,197,66,.28)}
+  .btn.ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.04)}
+  .stars{position:absolute;inset:0;pointer-events:none;opacity:.7}
+  .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.5}
+
+  /* ---------- seções ---------- */
+  section{padding:84px 0}
+  .sec-head{text-align:center;margin-bottom:46px}
+  .sec-head .kicker{font-size:12px;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);font-weight:800}
+  .sec-head h2{font-size:clamp(30px,5vw,44px);font-weight:900;margin-top:10px}
+  .sec-head p{color:var(--muted);max-width:620px;margin:12px auto 0}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:20px;padding:30px 28px;
+    display:flex;flex-direction:column;gap:14px;
+    transition:transform .18s ease,border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(245,197,66,.45)}
+  .card .art{
+    height:150px;border-radius:14px;display:grid;place-items:center;overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .art.hero-art{background:linear-gradient(180deg,#79c7ff 0%,#bfe9ff 55%,#7ed957 56%,#4caf50 100%)}
+  .art.prod-art{background:linear-gradient(145deg,#16215c,#0b0f1e)}
+  .art.soon-art{background:linear-gradient(145deg,#241a4d,#0b0f1e)}
+  .card .tagchip{
+    align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+    padding:5px 12px;border-radius:999px;border:1px solid rgba(245,197,66,.5);color:var(--gold);
+  }
+  .card h3{font-size:25px;font-weight:900;line-height:1.2}
+  .card p{color:var(--muted);font-size:15.5px;flex:1}
+  .card .go{font-weight:800;color:var(--gold)}
+  .card .go:hover{text-decoration:underline}
+  .card .soon{font-weight:700;color:var(--muted)}
+
+  .about{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about .box{max-width:760px;margin:0 auto;text-align:center}
+  .about p{color:var(--muted);font-size:17.5px;margin-top:16px}
+  .about p strong{color:var(--text)}
+
+  .contact{text-align:center}
+  .contact .mail{
+    display:inline-block;margin-top:8px;font-size:clamp(19px,3.4vw,27px);font-weight:900;color:var(--gold);
+    border-bottom:2px solid rgba(245,197,66,.4);padding-bottom:3px;word-break:break-all;
+  }
+  .contact .mail:hover{border-color:var(--gold)}
+  .contact p{color:var(--muted);max-width:560px;margin:14px auto 0}
+
+  footer{
+    border-top:1px solid var(--line);padding:34px 0 40px;text-align:center;color:var(--muted);
+    font-size:14px;background:var(--bg2);
+  }
+  footer .fbrand{font-weight:900;letter-spacing:.14em;color:var(--text);font-size:15px}
+  footer .fbrand span{color:var(--gold)}
+  footer p{margin-top:8px}
+
+  @media (max-width:640px){
+    nav.links{gap:16px;font-size:14px}
+    .brand small{display:none}
+    .hero{padding:140px 0 84px}
+    section{padding:64px 0}
+  }
+  @media (max-height:500px) and (orientation:landscape){
+    .hero{padding:118px 0 70px}
+    .hero h1{font-size:clamp(52px,16vh,96px)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="VB Productions — início">
+      <span class="mark">VB</span>
+      <span><span class="name">VB PRODUCTIONS</span><small>JOGOS &amp; APLICATIVOS</small></span>
+    </a>
+    <nav class="links">
+      <a href="#projetos">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- CAPA -->
+  <div class="hero">
+    <div class="stars" aria-hidden="true">
+      <i style="left:8%;top:18%"></i><i style="left:18%;top:64%"></i><i style="left:86%;top:22%"></i>
+      <i style="left:78%;top:70%"></i><i style="left:30%;top:12%"></i><i style="left:66%;top:10%"></i>
+      <i style="left:44%;top:80%"></i><i style="left:94%;top:52%"></i><i style="left:4%;top:44%"></i>
+    </div>
+    <div class="wrap">
+      <p class="kicker">Estúdio independente</p>
+      <h1><span class="vb">VB</span><span class="prod">PRODUCTIONS</span></h1>
+      <p class="tag">Jogos e aplicativos feitos com paixão — do primeiro pixel ao produto final.</p>
+      <div class="cta">
+        <a class="btn gold" href="#projetos">Conhecer os projetos</a>
+        <a class="btn ghost" href="#contato">Falar com o estúdio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Portfólio do estúdio</p>
+        <h2>Nossos projetos</h2>
+        <p>Cada projeto da VB Productions nasce de uma ideia simples e cresce nível a nível, sempre pensando em quem joga e em quem usa.</p>
+      </div>
+
+      <div class="cards">
+        <!-- Update Hero -->
+        <article class="card">
+          <div class="art hero-art" aria-hidden="true">
+            <svg width="150" height="120" viewBox="0 0 150 120" role="img" aria-label="Cubinho verde de capa vermelha, herói do Update Hero">
+              <path d="M52 58 Q18 66 12 96 Q34 88 54 84 Z" fill="#e63946"/>
+              <rect x="50" y="26" width="58" height="58" rx="12" fill="#3ddc5a" stroke="#1d7a33" stroke-width="3"/>
+              <ellipse cx="70" cy="50" rx="8" ry="11" fill="#fff"/>
+              <ellipse cx="92" cy="50" rx="8" ry="11" fill="#fff"/>
+              <circle cx="72" cy="53" r="4" fill="#14213d"/>
+              <circle cx="94" cy="53" r="4" fill="#14213d"/>
+              <path d="M72 68 Q81 75 90 68" fill="none" stroke="#14213d" stroke-width="3" stroke-linecap="round"/>
+              <text x="79" y="24" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="900" fill="#f5c542" text-anchor="middle">U</text>
+              <circle cx="126" cy="34" r="8" fill="#f5c542" stroke="#c9930a" stroke-width="2"/>
+              <circle cx="132" cy="58" r="6" fill="#f5c542" stroke="#c9930a" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="tagchip">Jogo · Em breve</span>
+          <h3>Update Hero</h3>
+          <p>Um jogo de plataforma em que <strong>tudo é melhorável</strong>: gráfico, música, interface e o próprio herói evoluem nível a nível, comprados com as moedas das fases. São 5 mundos — floresta, deserto, gelo, vulcão e espaço — com chefões, loja de upgrades e um cubinho verde de capa vermelha como protagonista.</p>
+          <span class="soon">Em desenvolvimento — novidades em breve.</span>
+        </article>
+
+        <!-- Produção -->
+        <article class="card">
+          <div class="art prod-art" aria-hidden="true">
+            <svg width="150" height="120" viewBox="0 0 150 120" role="img" aria-label="Ícone do aplicativo Produção">
+              <rect x="42" y="14" width="66" height="92" rx="14" fill="#0b0f1e" stroke="rgba(245,197,66,.6)" stroke-width="2"/>
+              <text x="75" y="72" font-family="Arial,Helvetica,sans-serif" font-size="42" font-weight="900" fill="#ffffff" text-anchor="middle">+1</text>
+              <rect x="58" y="84" width="34" height="5" rx="2.5" fill="#e63946"/>
+            </svg>
+          </div>
+          <span class="tagchip">Aplicativo</span>
+          <h3>Produção</h3>
+          <p>Um contador de produção direto ao ponto: conte cada ciclo com um toque, acompanhe metas, perdas e histórico do turno sem complicação. Feito para ser rápido, claro e confiável no dia a dia.</p>
+          <a class="go" href="https://vinibuti.github.io/app-producao/">Baixar o aplicativo →</a>
+        </article>
+
+        <!-- Em breve -->
+        <article class="card">
+          <div class="art soon-art" aria-hidden="true">
+            <svg width="150" height="120" viewBox="0 0 150 120" role="img" aria-label="Próximo projeto em breve">
+              <text x="75" y="78" font-family="Arial,Helvetica,sans-serif" font-size="58" font-weight="900" fill="#f5c542" text-anchor="middle">?</text>
+            </svg>
+          </div>
+          <span class="tagchip">Em breve</span>
+          <h3>Próximo projeto</h3>
+          <p>Um novo jogo já está no papel aqui no estúdio. Ainda é cedo para contar os detalhes — mas, como tudo na VB Productions, ele vai nascer simples e evoluir nível a nível.</p>
+          <span class="soon">Acompanhe as novidades.</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="about">
+    <div class="wrap box">
+      <div class="sec-head" style="margin-bottom:8px">
+        <p class="kicker">Sobre o estúdio</p>
+        <h2>VB Productions</h2>
+      </div>
+      <p>A <strong>VB Productions</strong> é um estúdio independente de <strong>Leme, São Paulo</strong>, que cria jogos e aplicativos com uma filosofia simples: começar do essencial e melhorar tudo, um nível de cada vez — exatamente como no nosso jogo.</p>
+      <p>Do conceito ao produto final, cada projeto é desenhado, testado e refinado pensando em quem vai jogar e usar todos os dias.</p>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="contact">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:18px">
+        <p class="kicker">Contato</p>
+        <h2>Fale com a VB Productions</h2>
+      </div>
+      <a class="mail" href="mailto:civisuni@gmail.com">civisuni@gmail.com</a>
+      <p>Dúvidas, sugestões ou só quer contar o que achou dos nossos projetos? Escreva para a gente.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fbrand"><span>VB</span> PRODUCTIONS</p>
+    <p>Jogos e aplicativos feitos com paixão · Leme, São Paulo</p>
+    <p>Fundada por Vinicius B. · © <span id="ano">2026</span> VB Productions</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('ano').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
